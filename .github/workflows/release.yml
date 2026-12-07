@@ -1,0 +1,30 @@
+name: Publish Linux Installers Release
+
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create GitHub Release with all 6 .deb installers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" *.deb install.sh \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "Don-Key Plugins — Instaladores Linux ${GITHUB_REF_NAME} (amd64)" \
+            --notes "Suite completa de instaladores \`.deb\` (Debian / Ubuntu / Linux Mint / Pop!_OS) para **Don-Key Plugins** por Manuel Camargo:
+
+          - **Don-Key Organ B-2** (\`don-key-organ-b2_1.0.0_amd64.deb\`)
+          - **Don-Key Salsa Perc** (\`don-key-salsa-perc_1.4.0_amd64.deb\`)
+          - **Don-Key Bass** (\`don-key-bass_0.1.0_amd64.deb\`)
+          - **Don-Key Drums** (\`don-key-drums_0.1.0_amd64.deb\`)
+          - **Don-Key Piano** (\`don-key-piano_0.1.0_amd64.deb\`)
+          - **Don-Key GM** (\`don-key-gm_0.1.1_amd64.deb\`)"
